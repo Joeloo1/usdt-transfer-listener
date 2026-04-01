@@ -1,0 +1,27 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Transfer {
+  id          Int      @id @default(autoincrement())
+  from        String
+  to          String
+  value       String
+  txHash      String   @unique
+  blockNumber Int
+  createdAt   DateTime @default(now())
+
+  @@index([from])
+  @@index([to])
+  @@index([blockNumber])
+}
